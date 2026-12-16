@@ -226,10 +226,10 @@ export default function AssetDetails() {
             {calculatedRsi !== null && !isNaN(calculatedRsi) && (
               <div style={{
                 display: 'flex', alignItems: 'center', gap: '6px',
-                backgroundColor: 'var(--bg-surface)',
+                backgroundColor: 'rgba(255,255,255,0.05)',
                 color: 'var(--text-main)',
                 padding: '6px 12px', borderRadius: '8px', fontSize: '1rem', fontWeight: 'bold', border: '1px solid',
-                borderColor: 'var(--border-color)',
+                borderColor: 'rgba(255,255,255,0.1)',
               }}>
                 <Activity size={16} style={{ color: 'var(--accent-primary)' }} />
                 <span>RSI: {calculatedRsi.toFixed(0)}</span>
@@ -275,7 +275,7 @@ export default function AssetDetails() {
               <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '12px', fontWeight: '600' }}>STOP-LOSS % (Optional)</label>
               <input type="number" value={stopLossPct} onChange={(e) => setStopLossPct(e.target.value)} placeholder="e.g. 5" min="0" step="0.1" style={{ width: '100%', padding: '16px', borderRadius: '12px', backgroundColor: 'rgba(0,0,0,0.3)', color: 'var(--text-main)', border: '1px solid var(--border-color)', fontSize: '1.2rem', textAlign: 'center', transition: 'all 0.2s', boxSizing: 'border-box' }} />
             </div>
-            <div style={{ padding: '20px', backgroundColor: 'var(--bg-surface)', borderRadius: '12px', border: '1px dashed var(--border-color)' }}>
+            <div style={{ padding: '20px', backgroundColor: 'rgba(255,255,255,0.03)', borderRadius: '12px', border: '1px dashed rgba(255,255,255,0.1)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>Estimated Cost</span><span style={{ fontWeight: 'bold', fontSize: '1.2rem', color: 'var(--accent-primary)' }}>₹{((parseInt(quantity) || 0) * currentPrice).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
               </div>

@@ -28,7 +28,7 @@ export default function SplashScreen({ onComplete }) {
         left: 0,
         width: '100vw',
         height: '100vh',
-        backgroundColor: 'var(--bg-dark)',
+        backgroundColor: '#0a0a0f', // Dark background
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -50,22 +50,22 @@ export default function SplashScreen({ onComplete }) {
             {/* Area Fill */}
             <path
               d="M10 80 L16 77 L22 79 L28 72 L34 74 L40 68 L46 65 L52 67 L58 60 L64 58 L70 52 L76 54 L82 45 L88 42 L94 44 L100 35 L106 32 L112 34 L118 25 L124 20 L130 18 L130 90 L10 90 Z"
-              fill="var(--accent-soft)"
+              fill="rgba(79, 142, 247, 0.16)"
               className="splash-graph-area"
             />
 
             {/* Rising Line */}
             <path
               d="M10 80 L16 77 L22 79 L28 72 L34 74 L40 68 L46 65 L52 67 L58 60 L64 58 L70 52 L76 54 L82 45 L88 42 L94 44 L100 35 L106 32 L112 34 L118 25 L124 20 L130 18"
-              stroke="var(--accent-primary)"
-              strokeWidth="2.5"
+              stroke="#4f8ef7"
+              strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
               className="splash-graph-line"
             />
 
-            {/* End dot */}
-            <circle cx="130" cy="18" r="4" fill="var(--accent-primary)" className="splash-graph-dot" />
+            {/* Dot at the end */}
+            <circle cx="130" cy="18" r="4" fill="#4f8ef7" className="splash-graph-dot" />
           </svg>
         </div>
 
@@ -73,14 +73,14 @@ export default function SplashScreen({ onComplete }) {
         <h1
           style={{
             margin: 0,
-            fontSize: '2.5rem',
+            fontSize: '3rem',
             fontWeight: '800',
-            color: 'var(--text-main)',
-            letterSpacing: '-0.03em',
-            animation: 'fadeInUp 0.8s ease-out',
+            color: '#4f8ef7',
+            letterSpacing: '1px',
+            animation: 'fadeInUp 1s ease-out',
           }}
         >
-          Trade<span style={{ color: 'var(--accent-primary)' }}>Wise</span>
+          TradeWise
         </h1>
       </div>
 

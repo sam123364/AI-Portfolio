@@ -57,20 +57,20 @@ export default function Onboarding() {
 
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '2rem', background: 'var(--bg-dark)' }}>
-      <div className="glass-panel" style={{ maxWidth: '760px', width: '100%', padding: '36px', borderRadius: '10px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '2rem' }}>
+      <div className="glass-panel" style={{ maxWidth: '800px', width: '100%', padding: '40px', borderRadius: '16px' }}>
         
         {/* Progress */}
-        <div style={{ display: 'flex', gap: '8px', marginBottom: '28px' }}>
-          <div style={{ flex: 1, height: '3px', borderRadius: '2px', background: 'var(--accent-primary)' }} />
-          <div style={{ flex: 1, height: '3px', borderRadius: '2px', background: step >= 2 ? 'var(--accent-primary)' : 'var(--border-color)' }} />
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '32px' }}>
+          <div style={{ flex: 1, height: '4px', borderRadius: '2px', background: 'var(--accent-primary)' }} />
+          <div style={{ flex: 1, height: '4px', borderRadius: '2px', background: step >= 2 ? 'var(--accent-primary)' : 'rgba(255,255,255,0.1)' }} />
         </div>
 
         {step === 1 && (
           <div className="animate-fade-in-up">
-            <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 500, fontSize: '2rem', marginBottom: '8px' }}>Your Financial Profile</h1>
-            <p style={{ color: 'var(--text-muted)', marginBottom: '28px', lineHeight: 1.55 }}>
-              We use your monthly cashflow to credit investable surplus each simulated month and calibrate position sizing.
+            <h1 style={{ marginBottom: '8px', textAlign: 'center' }}>Your Financial Profile</h1>
+            <p style={{ color: 'var(--text-muted)', marginBottom: '32px', textAlign: 'center' }}>
+              We'll use this to calculate your investable capital and tailor AI recommendations to your actual financial situation.
             </p>
 
             <InputField 
@@ -98,8 +98,8 @@ export default function Onboarding() {
             {/* Live Calculation */}
             <div style={{ 
               padding: '24px', borderRadius: '12px', marginBottom: '24px',
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--border-color)'
+              background: 'rgba(16, 185, 129, 0.08)',
+              border: '1px solid rgba(16, 185, 129, 0.3)'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                 <span style={{ color: 'var(--text-muted)' }}>Monthly Surplus</span>
@@ -110,7 +110,7 @@ export default function Onboarding() {
               <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0 0 12px 0', lineHeight: '1.4' }}>
                 This surplus will be automatically credited to your account every simulated month.
               </p>
-              <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid var(--border-color)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
                 <span style={{ fontWeight: 'bold', fontSize: '1.1rem' }}>Starting Capital</span>
                 <span style={{ fontWeight: 'bold', fontSize: '1.3rem', color: 'var(--success)' }}>
                   ₹{initialCap.toLocaleString('en-IN')}
@@ -123,13 +123,12 @@ export default function Onboarding() {
               disabled={income <= 0}
               style={{
                 width: '100%', padding: '16px',
-                background: income > 0 ? 'var(--accent-primary)' : 'var(--bg-surface)',
-                color: income > 0 ? 'var(--text-on-accent)' : 'var(--text-muted)',
-                border: 'none', borderRadius: '8px', cursor: income > 0 ? 'pointer' : 'not-allowed',
-                fontWeight: 'bold', fontSize: '1.05rem', opacity: income > 0 ? 1 : 0.6
+                background: income > 0 ? 'var(--accent-primary)' : 'rgba(255,255,255,0.1)',
+                color: 'white', border: 'none', borderRadius: '8px', cursor: income > 0 ? 'pointer' : 'not-allowed',
+                fontWeight: 'bold', fontSize: '1.1rem', opacity: income > 0 ? 1 : 0.5
               }}
             >
-              Continue to Risk Profile
+              Continue to Risk Profile →
             </button>
           </div>
         )}
@@ -180,9 +179,9 @@ export default function Onboarding() {
               <button 
                 type="button"
                 onClick={() => setStep(1)}
-                style={{ flex: 1, padding: '16px', background: 'var(--bg-surface)', color: 'var(--text-main)', border: '1px solid var(--border-color)', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1rem' }}
+                style={{ flex: 1, padding: '16px', background: 'rgba(255,255,255,0.1)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1rem' }}
               >
-                Back
+                ← Back
               </button>
               <button 
                 type="submit"
@@ -190,9 +189,9 @@ export default function Onboarding() {
                 style={{
                   flex: 2, padding: '16px',
                   background: 'var(--accent-primary)',
-                  color: 'var(--text-on-accent)', border: 'none', borderRadius: '8px',
+                  color: 'white', border: 'none', borderRadius: '8px',
                   cursor: loading ? 'not-allowed' : 'pointer',
-                  fontWeight: 'bold', fontSize: '1.05rem', opacity: loading ? 0.7 : 1
+                  fontWeight: 'bold', fontSize: '1.1rem', opacity: loading ? 0.7 : 1
                 }}
               >
                 {loading ? 'Saving Profile...' : 'Start Time Machine'}

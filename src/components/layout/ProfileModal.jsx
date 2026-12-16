@@ -133,7 +133,7 @@ export default function ProfileModal({ onClose }) {
             </div>
             <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
               <button onClick={() => setIsEditing(false)} style={{ flex: 1, padding: '12px', background: 'transparent', border: '1px solid var(--border-color)', color: 'var(--text-main)', borderRadius: '8px', cursor: 'pointer' }}>Cancel</button>
-              <button onClick={handleSave} style={{ flex: 1, padding: '12px', background: 'var(--accent-primary)', border: 'none', color: 'var(--text-on-accent)', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Save Changes</button>
+              <button onClick={handleSave} style={{ flex: 1, padding: '12px', background: 'var(--accent-primary)', border: 'none', color: 'white', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Save Changes</button>
             </div>
           </div>
         ) : (
@@ -163,7 +163,7 @@ export default function ProfileModal({ onClose }) {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px', backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: '8px' }}>
-              <Target size={18} color="var(--accent-primary)" />
+              <Target size={18} color="#c084fc" />
               <div style={{ flex: 1 }}>
                 <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)' }}>Objective</span>
                 <span style={{ fontWeight: 'bold', textTransform: 'capitalize' }}>{profile?.primary_objective || 'N/A'}</span>
@@ -208,7 +208,7 @@ export default function ProfileModal({ onClose }) {
 const inputStyle = {
   width: '100%',
   padding: '12px',
-  background: 'var(--bg-surface)',
+  background: 'rgba(255,255,255,0.05)',
   border: '1px solid var(--border-color)',
   borderRadius: '8px',
   color: 'var(--text-main)',

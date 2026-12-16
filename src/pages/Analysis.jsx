@@ -101,7 +101,7 @@ export default function Analysis() {
             <>
               <div style={{ position: 'relative', width: '140px', height: '140px', marginBottom: '16px' }}>
                 <svg width="140" height="140" viewBox="0 0 120 120" style={{ transform: 'rotate(-90deg)' }}>
-                  <circle cx="60" cy="60" r="54" fill="none" stroke="var(--border-color)" strokeWidth="8" />
+                  <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="8" />
                   <circle cx="60" cy="60" r="54" fill="none" stroke={scoreColor} strokeWidth="8" 
                     strokeLinecap="round"
                     strokeDasharray={circumference} 
@@ -123,7 +123,7 @@ export default function Analysis() {
               <BrainCircuit size={48} color="var(--text-muted)" style={{ marginBottom: '16px', opacity: 0.5 }} />
               <button 
                 onClick={generateAnalysis}
-                style={{ padding: '12px 24px', background: 'var(--accent-primary)', color: 'var(--text-on-accent)', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', margin: '0 auto' }}
+                style={{ padding: '12px 24px', background: 'var(--accent-primary)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', margin: '0 auto', boxShadow: '0 4px 15px rgba(59, 130, 246, 0.3)' }}
               >
                 Generate AI Analysis
               </button>
@@ -182,7 +182,7 @@ export default function Analysis() {
               )}
 
               {suggestion && (
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '12px', background: 'var(--accent-soft)', borderRadius: '8px', border: '1px solid var(--border-hover)' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '12px', background: 'rgba(59, 130, 246, 0.1)', borderRadius: '8px', border: '1px solid rgba(59, 130, 246, 0.2)' }}>
                   <Lightbulb size={16} color="var(--accent-primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <span style={{ fontSize: '0.85rem', color: 'var(--text-main)', lineHeight: '1.4' }}>{suggestion}</span>
                 </div>
@@ -200,27 +200,27 @@ export default function Analysis() {
       <h3 style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
         <Layers size={20} color="var(--accent-primary)" /> Current Market Exposure
       </h3>
-      <div className="glass-panel" style={{ padding: '28px', borderRadius: '10px', display: 'flex', gap: '24px', alignItems: 'flex-start' }}>
+      <div className="glass-panel" style={{ padding: '32px', borderRadius: '16px', display: 'flex', gap: '24px', alignItems: 'flex-start' }}>
         {holdings.length === 0 
-          ? <AlertTriangle size={32} color="var(--warning)" style={{ flexShrink: 0, marginTop: '4px' }} />
-          : <Layers size={32} color="var(--accent-primary)" style={{ flexShrink: 0, marginTop: '4px' }} />
+          ? <AlertTriangle size={36} color="#f59e0b" style={{ flexShrink: 0, marginTop: '4px' }} />
+          : <Layers size={36} color="var(--accent-primary)" style={{ flexShrink: 0, marginTop: '4px' }} />
         }
         <div style={{ flex: 1 }}>
-          <h4 style={{ margin: '0 0 12px 0', fontSize: '1.15rem' }}>Active Holdings ({holdings.length})</h4>
+          <h4 style={{ margin: '0 0 12px 0', fontSize: '1.2rem' }}>Active Holdings ({holdings.length})</h4>
           {holdings.length === 0 ? (
-            <p style={{ color: 'var(--text-muted)', margin: 0, lineHeight: '1.6', fontSize: '0.98rem' }}>
+            <p style={{ color: 'var(--text-muted)', margin: 0, lineHeight: '1.6', fontSize: '1.05rem' }}>
               You hold only cash — safe from volatility but inflation will erode purchasing power over time. Begin buying diversified assets.
             </p>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '12px' }}>
               {holdings.map(h => (
                 <div key={h.id} style={{ 
-                  display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', 
-                  background: 'var(--bg-surface)', borderRadius: '8px', border: '1px solid var(--border-color)',
-                  transition: 'background 0.15s'
+                  display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', 
+                  background: 'rgba(255,255,255,0.05)', borderRadius: '12px', border: '1px solid var(--border-color)',
+                  transition: 'all 0.2s'
                 }}
-                onMouseOver={(e) => { e.currentTarget.style.background = 'var(--bg-card-hover)'; }}
-                onMouseOut={(e) => { e.currentTarget.style.background = 'var(--bg-surface)'; }}
+                onMouseOver={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.08)'; }}
+                onMouseOut={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; }}
                 >
                   <div style={{
                     width: '32px', height: '32px', background: getGradientForSymbol(h.symbol), borderRadius: '6px', 

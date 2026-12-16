@@ -6,7 +6,7 @@ const TOUR_STEPS = [
   {
     route: '/dashboard',
     target: '#tour-logo',
-    title: 'Welcome to TradeWise',
+    title: 'Welcome to TradeWise!',
     description: 'This is TradeWise — your risk-free stock market simulator. Practice investing through 18 years of real Indian market history.',
     position: 'bottom'
   },
@@ -69,7 +69,7 @@ const TOUR_STEPS = [
   {
     route: '/dashboard',
     target: '#tour-logo',
-    title: "You're Ready",
+    title: "You're Ready!",
     description: "Head to the Market, pick your first stock, and start building your portfolio! Pro tip: diversify across sectors and use stop-losses to protect your capital. Good luck!",
     position: 'bottom'
   }
@@ -250,10 +250,10 @@ export default function TourOverlay({ onEnd }) {
       {/* Tooltip card */}
       <div ref={tooltipRef} style={{ ...getTooltipStyle(), zIndex: 2002, pointerEvents: 'auto' }}>
         <div style={{
-          background: 'var(--bg-modal)',
-          border: '1px solid var(--border-hover)',
-          borderRadius: '14px', overflow: 'hidden',
-          boxShadow: 'var(--shadow-lg)'
+          background: 'rgba(14,14,22,0.98)',
+          border: '1px solid rgba(79, 142, 247, 0.2)',
+          borderRadius: '16px', overflow: 'hidden',
+          boxShadow: '0 20px 60px rgba(0,0,0,0.7), 0 0 30px rgba(79, 142, 247, 0.08)'
         }}>
           {/* Progress bar */}
           <div style={{ display: 'flex', gap: '3px', padding: '14px 20px 0' }}>
@@ -326,14 +326,13 @@ export default function TourOverlay({ onEnd }) {
             <button 
               onClick={handleNext}
               style={{
-                padding: '8px 14px', borderRadius: '8px',
+                padding: '8px 14px', borderRadius: '8px', border: 'none',
                 background: step === TOUR_STEPS.length - 1 
                   ? 'var(--accent-primary)' 
-                  : 'var(--accent-soft)',
-                color: step === TOUR_STEPS.length - 1 ? 'var(--text-on-accent)' : 'var(--accent-primary)',
-                cursor: 'pointer', fontWeight: '600', fontSize: '0.82rem',
+                  : 'rgba(59, 130, 246, 0.15)',
+                color: 'white', cursor: 'pointer', fontWeight: '600', fontSize: '0.82rem',
                 display: 'flex', alignItems: 'center', gap: '4px', transition: 'all 0.2s',
-                border: step === TOUR_STEPS.length - 1 ? 'none' : '1px solid var(--border-hover)'
+                border: step === TOUR_STEPS.length - 1 ? 'none' : '1px solid rgba(59, 130, 246, 0.3)'
               }}
             >
               {step === TOUR_STEPS.length - 1 ? "Let's Go!" : 'Next'} <ChevronRight size={14} />

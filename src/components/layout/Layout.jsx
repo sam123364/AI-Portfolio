@@ -241,22 +241,20 @@ export default function Layout() {
           {/* GLOBAL MARKET TICKER */}
           {niftyData && niftyData.price > 0 && (
             <div style={{
-              backgroundColor: 'var(--bg-card)', 
-              border: '1px solid var(--border-color)',
-              borderRadius: '10px',
-              marginBottom: '20px',
+              backgroundColor: 'rgba(0,0,0,0.4)', 
+              borderBottom: '1px solid var(--border-color)',
               padding: '10px 24px', 
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px',
               fontSize: '0.9rem', fontWeight: '600', color: 'var(--text-muted)'
             }}>
-              <span className="tabular-nums" style={{ color: 'var(--text-main)', letterSpacing: '0.04em' }}>{niftyData.symbol}</span>
-              <span className="tabular-nums" style={{ fontSize: '1.05rem', color: 'var(--text-main)', fontWeight: 'bold' }}>
+              <span style={{ color: 'var(--text-main)', letterSpacing: '0.05em' }}>{niftyData.symbol}</span>
+              <span style={{ fontSize: '1.1rem', color: '#fff', fontWeight: 'bold' }}>
                 {niftyData.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
               </span>
-              <span className="tabular-nums" style={{
+              <span style={{
                 display: 'flex', alignItems: 'center', gap: '4px', 
                 padding: '4px 10px', borderRadius: '6px',
-                backgroundColor: niftyData.change >= 0 ? 'var(--success-glow)' : 'var(--danger-glow)',
+                backgroundColor: niftyData.change >= 0 ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)',
                 color: niftyData.change >= 0 ? 'var(--success)' : 'var(--danger)'
               }}>
                 {niftyData.change >= 0 ? <TrendingUp size={14}/> : <TrendingDown size={14}/>}
