@@ -218,10 +218,10 @@ export default function SettingsModal({ onClose, onStartTour }) {
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
               {[
-                { id: 'midnight', label: 'Midnight Purple' },
+                { id: 'midnight', label: 'Midnight Slate' },
                 { id: 'wallstreet', label: 'Wall Street Classic' },
                 { id: 'oled', label: 'OLED Pitch Black' },
-                { id: 'cyberpunk', label: 'Neon Cyberpunk' },
+                { id: 'cyberpunk', label: 'Terminal Teal' },
                 { id: 'arctic', label: 'Arctic / Nord' }
               ].map((t) => (
                 <button

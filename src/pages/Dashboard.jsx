@@ -381,7 +381,7 @@ function InsightModal({ holding, marketPrice, transactions, userProfile, current
 
         <h3 style={{ margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}><ShieldAlert size={20} color="var(--accent-secondary)" /> Learning Insights</h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px' }}>
-          <div style={{ background: 'rgba(255,255,255,0.02)', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid #8b5cf6' }}>
+          <div style={{ background: 'rgba(255,255,255,0.02)', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid var(--accent-primary)' }}>
             <strong style={{ display: 'block', marginBottom: '4px', fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Outcome Reason</strong>
             <span>{insights.reason}</span>
           </div>
@@ -407,7 +407,7 @@ function InsightModal({ holding, marketPrice, transactions, userProfile, current
             <span style={{ fontWeight: 'bold', color: 'var(--accent-primary)' }}>Key Takeaway:</span> {insights.takeaway}
           </div>
           <div>
-            <span style={{ fontWeight: 'bold', color: '#c084fc' }}>Strategy Tweak:</span> {insights.tweak}
+            <span style={{ fontWeight: 'bold', color: 'var(--accent-secondary)' }}>Strategy Tweak:</span> {insights.tweak}
           </div>
         </div>
       </div>

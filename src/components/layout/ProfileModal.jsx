@@ -163,7 +163,7 @@ export default function ProfileModal({ onClose }) {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px', backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: '8px' }}>
-              <Target size={18} color="#c084fc" />
+              <Target size={18} color="var(--accent-primary)" />
               <div style={{ flex: 1 }}>
                 <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)' }}>Objective</span>
                 <span style={{ fontWeight: 'bold', textTransform: 'capitalize' }}>{profile?.primary_objective || 'N/A'}</span>

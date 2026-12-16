@@ -241,14 +241,14 @@ export default function Layout() {
           {/* GLOBAL MARKET TICKER */}
           {niftyData && niftyData.price > 0 && (
             <div style={{
-              backgroundColor: 'rgba(0,0,0,0.4)', 
+              backgroundColor: 'var(--bg-card)', 
               borderBottom: '1px solid var(--border-color)',
               padding: '10px 24px', 
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px',
               fontSize: '0.9rem', fontWeight: '600', color: 'var(--text-muted)'
             }}>
               <span style={{ color: 'var(--text-main)', letterSpacing: '0.05em' }}>{niftyData.symbol}</span>
-              <span style={{ fontSize: '1.1rem', color: '#fff', fontWeight: 'bold' }}>
+              <span style={{ fontSize: '1.1rem', color: 'var(--text-main)', fontWeight: 'bold' }}>
                 {niftyData.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
               </span>
               <span style={{

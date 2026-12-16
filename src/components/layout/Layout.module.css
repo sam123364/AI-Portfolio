@@ -7,18 +7,16 @@
 
 .navbar {
   height: 68px;
-  background: rgba(0, 0, 0, 0.95);
+  background: var(--bg-nav);
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 32px;
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
   z-index: 100;
   position: sticky;
   top: 0;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
 }
 
 .logo {
@@ -46,11 +44,11 @@
   font-weight: 700;
   margin: 0;
   letter-spacing: -0.03em;
-  color: #e8eaf6;
+  color: var(--text-main);
 }
 
 .accent {
-  color: #4f8ef7;
+  color: var(--accent-primary);
 }
 
 .navLinks {
@@ -67,7 +65,7 @@
   align-items: center;
   gap: 7px;
   padding: 7px 14px;
-  color: #8892aa;
+  color: var(--text-muted);
   text-decoration: none;
   border-radius: 8px;
   transition: all 0.2s ease;
@@ -78,19 +76,19 @@
 }
 
 .link:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #e8eaf6;
-  border-color: rgba(255, 255, 255, 0.07);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--border-color);
 }
 
 .active {
-  background: rgba(79, 142, 247, 0.15);
-  color: #7bb3fa;
-  border-color: rgba(79, 142, 247, 0.2);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  border-color: var(--border-hover);
 }
 
 .active:hover {
-  color: #7bb3fa;
+  color: var(--accent-primary);
 }
 
 .navRight {

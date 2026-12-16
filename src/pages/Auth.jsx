@@ -100,11 +100,10 @@ export default function Auth() {
       background: 'var(--bg-dark)', color: 'var(--text-main)', padding: '20px'
     }}>
       <div style={{
-        background: 'rgba(10, 10, 22, 0.85)',
-        backdropFilter: 'blur(24px)',
+        background: 'var(--bg-card)',
         padding: '48px 40px',
         borderRadius: '20px',
-        border: '1px solid rgba(255,255,255,0.07)',
+        border: '1px solid var(--border-color)',
         width: '100%', maxWidth: '420px',
         boxShadow: '0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(79,142,247,0.05)',
         animation: 'fadeInScale 0.4s cubic-bezier(0.16,1,0.3,1) forwards'

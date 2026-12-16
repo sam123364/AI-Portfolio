@@ -225,17 +225,11 @@ export default function LessonView() {
           <div key={`chart-${idx}`} style={{ height: '300px', width: '100%', margin: '40px 0', background: 'rgba(255,255,255,0.02)', padding: '20px', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--accent-primary)" stopOpacity={0.4}/>
-                    <stop offset="95%" stopColor="var(--accent-primary)" stopOpacity={0}/>
-                  </linearGradient>
-                </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
                 <XAxis dataKey="phase" stroke="var(--text-muted)" tick={{ fontSize: 12, fill: 'var(--text-muted)' }} angle={-20} textAnchor="end" height={60} />
                 <YAxis stroke="var(--text-muted)" />
                 <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'var(--text-main)' }} />
-                <Area type="monotone" dataKey="price" stroke="var(--accent-primary)" fillOpacity={1} fill="url(#colorPrice)" strokeWidth={3} />
+                <Area type="monotone" dataKey="price" stroke="var(--accent-primary)" fillOpacity={0.14} fill="var(--accent-primary)" strokeWidth={3} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -304,7 +298,7 @@ export default function LessonView() {
                   onClick={() => navigate(lesson.action.path)}
                   style={{
                     display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 48px',
-                    background: '#8b5cf6',
+                    background: 'var(--accent-primary)',
                     color: 'white', border: 'none', borderRadius: '100px', cursor: 'pointer',
                     fontWeight: '800', fontSize: '1.15rem',
                     transition: 'all 0.2s'

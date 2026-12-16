@@ -205,15 +205,15 @@ export default function Market() {
           <button 
             onClick={() => setIsAiPanelOpen(!isAiPanelOpen)}
             style={{
-              background: isAiPanelOpen ? 'rgba(157,111,245,0.35)' : 'rgba(157,111,245,0.2)',
-              border: '1px solid rgba(157,111,245,0.4)',
-              color: 'white', padding: '9px 16px', borderRadius: '8px',
+              background: isAiPanelOpen ? 'var(--accent-primary)' : 'var(--accent-soft)',
+              border: '1px solid var(--border-hover)',
+              color: 'var(--text-main)', padding: '9px 16px', borderRadius: '8px',
               display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer',
               fontWeight: '600', fontSize: '0.875rem', transition: 'all 0.2s',
               whiteSpace: 'nowrap'
             }}
           >
-            <Sparkles size={16} color={isAiPanelOpen ? '#fff' : '#c084fc'} />
+            <Sparkles size={16} color={isAiPanelOpen ? '#fff' : 'var(--accent-primary)'} />
             {isAiPanelOpen ? 'Close AI' : 'AI Architect'}
           </button>
 
@@ -244,10 +244,10 @@ export default function Market() {
       {isAiPanelOpen && (
         <div className="glass-panel animate-fade-in-up" style={{ 
           marginBottom: '32px', padding: '32px', borderRadius: '16px', 
-          background: 'rgba(139, 92, 246, 0.05)',
-          border: '1px solid rgba(139, 92, 246, 0.3)'
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-hover)'
         }}>
-          <h2 style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px', color: '#c084fc' }}>
+          <h2 style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px', color: 'var(--accent-primary)' }}>
             <Sparkles size={24} /> AI Portfolio Architect
           </h2>
 
@@ -271,8 +271,8 @@ export default function Market() {
 
           {aiLoading && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '48px 0' }}>
-              <Loader size={48} className="spin" color="#c084fc" style={{ marginBottom: '16px' }} />
-              <h3 style={{ color: '#c084fc' }}>Architecting your portfolio...</h3>
+              <Loader size={48} className="spin" color="var(--accent-primary)" style={{ marginBottom: '16px' }} />
+              <h3 style={{ color: 'var(--accent-primary)' }}>Architecting your portfolio...</h3>
             </div>
           )}
 
@@ -309,9 +309,9 @@ export default function Market() {
                   const qty = price > 0 ? Math.floor(alloc / price) : 0;
 
                   return (
-                    <div key={i} style={{ padding: '16px', backgroundColor: 'rgba(139, 92, 246, 0.08)', border: '1px solid rgba(139, 92, 246, 0.25)', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div key={i} style={{ padding: '16px', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <strong style={{ fontSize: '1.1rem', color: '#c084fc' }}>{rec.symbol}</strong>
+                        <strong style={{ fontSize: '1.1rem', color: 'var(--accent-primary)' }}>{rec.symbol}</strong>
                         <span style={{ fontSize: '0.85rem', fontWeight: 'bold' }}>{qty} × ₹{price.toFixed(0)}</span>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
