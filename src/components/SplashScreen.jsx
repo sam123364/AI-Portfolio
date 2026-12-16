@@ -111,7 +111,6 @@ export default function SplashScreen({ onComplete }) {
         @keyframes fadeInDot {
           to {
             opacity: 1;
-            box-shadow: 0 0 15px #a855f7;
           }
         }
         @keyframes fadeInUp {

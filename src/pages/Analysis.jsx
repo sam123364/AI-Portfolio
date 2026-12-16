@@ -123,7 +123,7 @@ export default function Analysis() {
               <BrainCircuit size={48} color="var(--text-muted)" style={{ marginBottom: '16px', opacity: 0.5 }} />
               <button 
                 onClick={generateAnalysis}
-                style={{ padding: '12px 24px', background: 'var(--accent-primary)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', margin: '0 auto', boxShadow: '0 4px 15px rgba(59, 130, 246, 0.3)' }}
+                style={{ padding: '12px 24px', background: 'var(--accent-primary)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', margin: '0 auto' }}
               >
                 Generate AI Analysis
               </button>

@@ -306,11 +306,11 @@ export default function LessonView() {
                     display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 48px',
                     background: '#8b5cf6',
                     color: 'white', border: 'none', borderRadius: '100px', cursor: 'pointer',
-                    fontWeight: '800', fontSize: '1.15rem', boxShadow: '0 8px 30px rgba(139, 92, 246, 0.4)',
+                    fontWeight: '800', fontSize: '1.15rem',
                     transition: 'all 0.2s'
                   }}
-                  onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(139, 92, 246, 0.6)'; }}
-                  onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 30px rgba(139, 92, 246, 0.4)'; }}
+                  onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-3px)'; }}
+                  onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
                 >
                   {lesson.action.label} <ArrowRight size={24} />
                 </button>
@@ -324,7 +324,7 @@ export default function LessonView() {
                 display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 40px',
                 background: 'var(--accent-primary)',
                 color: 'white', border: 'none', borderRadius: '100px', cursor: updating ? 'wait' : 'pointer',
-                fontWeight: 'bold', fontSize: '1.1rem', boxShadow: '0 8px 30px rgba(59, 130, 246, 0.3)',
+                fontWeight: 'bold', fontSize: '1.1rem',
                 transition: 'transform 0.2s', opacity: updating ? 0.7 : 1
               }}
               onMouseOver={(e) => !updating && (e.currentTarget.style.transform = 'translateY(-2px)')}

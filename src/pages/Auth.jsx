@@ -116,8 +116,7 @@ export default function Auth() {
             background: '#4f8ef7',
             borderRadius: '10px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontWeight: '800', fontSize: '0.85rem', color: 'white',
-            boxShadow: '0 0 20px rgba(79,142,247,0.4)'
+            fontWeight: '800', fontSize: '0.85rem', color: 'white'
           }}>TW</div>
           <h2 style={{ fontSize: '1.5rem', fontWeight: '700', margin: 0, letterSpacing: '-0.03em' }}>
             Trade<span style={{ color: '#4f8ef7' }}>Wise</span>
@@ -295,7 +294,6 @@ export default function Auth() {
             fontWeight: '700', fontSize: '0.95rem',
             cursor: loading ? 'not-allowed' : 'pointer',
             transition: 'all 0.2s',
-            boxShadow: loading ? 'none' : '0 0 20px rgba(79,142,247,0.3)',
             letterSpacing: '-0.01em'
           }}>
             {loading ? 'Processing...' : isLogin ? 'Sign In →' : 'Create Account →'}

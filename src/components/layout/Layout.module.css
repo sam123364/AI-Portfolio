@@ -38,7 +38,6 @@
   font-weight: 800;
   font-size: 0.78rem;
   color: white;
-  box-shadow: 0 0 16px rgba(79, 142, 247, 0.4), 0 0 32px rgba(157, 111, 245, 0.2);
   letter-spacing: -0.02em;
 }
 
@@ -88,7 +87,6 @@
   background: rgba(79, 142, 247, 0.15);
   color: #7bb3fa;
   border-color: rgba(79, 142, 247, 0.2);
-  box-shadow: 0 0 12px rgba(79, 142, 247, 0.1);
 }
 
 .active:hover {
@@ -141,11 +139,10 @@
 .btnPlay {
   background: #4f8ef7;
   color: white;
-  box-shadow: 0 0 0 1px rgba(79, 142, 247, 0.3);
 }
 
 .btnPlay:hover {
-  box-shadow: 0 0 16px rgba(79, 142, 247, 0.4), 0 0 0 1px rgba(79, 142, 247, 0.5);
+  opacity: 0.9;
   transform: translateY(-1px);
 }
 
@@ -157,7 +154,6 @@
 
 .btnStop:hover {
   background: rgba(248, 113, 113, 0.15);
-  box-shadow: 0 0 12px rgba(248, 113, 113, 0.15);
 }
 
 .mainContent {

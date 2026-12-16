@@ -30,7 +30,7 @@ export default function Landing() {
             background: 'var(--accent-primary)',
             borderRadius: '10px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            boxShadow: '0 0 20px rgba(59, 130, 246, 0.4)', flexShrink: 0
+            flexShrink: 0
           }}>
             <TrendingUp size={18} color="white" />
           </div>
@@ -53,7 +53,7 @@ export default function Landing() {
             color: 'white',
             border: 'none', borderRadius: '8px', cursor: 'pointer',
             fontWeight: '600', transition: 'all 0.2s', fontSize: 'clamp(0.85rem, 3vw, 0.95rem)',
-            boxShadow: '0 4px 15px rgba(59, 130, 246, 0.3)', whiteSpace: 'nowrap'
+            whiteSpace: 'nowrap'
           }}>
             Get Started
           </button>
@@ -83,9 +83,9 @@ export default function Landing() {
             padding: '16px 32px', background: 'var(--accent-primary)',
             color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer',
             fontWeight: '700', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '8px',
-            boxShadow: '0 8px 30px rgba(59, 130, 246, 0.4)', transition: 'transform 0.2s, box-shadow 0.2s'
-          }} onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(59, 130, 246, 0.5)'; }}
-             onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 30px rgba(59, 130, 246, 0.4)'; }}>
+            transition: 'transform 0.2s'
+          }} onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; }}
+             onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}>
             Start Your Journey <ArrowRight size={20} />
           </button>
           <button onClick={() => navigate('/auth', { state: { isLogin: true } })} style={{
@@ -143,7 +143,7 @@ export default function Landing() {
             padding: '16px 40px', background: 'var(--accent-primary)',
             color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer',
             fontWeight: '700', fontSize: '1.15rem', display: 'inline-flex', alignItems: 'center', gap: '8px',
-            boxShadow: '0 8px 30px rgba(59, 130, 246, 0.4)', transition: 'transform 0.2s'
+            transition: 'transform 0.2s'
           }} onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
              onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
             Create Account <ArrowRight size={20} />

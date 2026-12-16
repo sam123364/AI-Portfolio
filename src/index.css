@@ -166,11 +166,11 @@ body {
 .stat-card-red,
 .stat-card-purple { border-top: none; }
 
-/* Glow utility for icons */
-.glow-blue   { filter: drop-shadow(0 0 6px var(--accent-glow)); }
-.glow-green  { filter: drop-shadow(0 0 6px var(--success-glow)); }
-.glow-red    { filter: drop-shadow(0 0 6px var(--danger-glow)); }
-.glow-purple { filter: drop-shadow(0 0 6px var(--accent-glow-purple)); }
+/* Glow utility for icons (removed) */
+.glow-blue,
+.glow-green,
+.glow-red,
+.glow-purple { filter: none; }
 
 /* Badge */
 .badge {

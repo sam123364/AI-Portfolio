@@ -209,11 +209,9 @@ export default function Market() {
               border: '1px solid rgba(157,111,245,0.4)',
               color: 'white', padding: '9px 16px', borderRadius: '8px',
               display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer',
-              fontWeight: '600', fontSize: '0.875rem', transition: 'all 0.3s',
-              boxShadow: '0 0 12px rgba(157,111,245,0.2)', whiteSpace: 'nowrap'
+              fontWeight: '600', fontSize: '0.875rem', transition: 'all 0.2s',
+              whiteSpace: 'nowrap'
             }}
-            onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 0 20px rgba(157,111,245,0.5)'}
-            onMouseOut={(e) => e.currentTarget.style.boxShadow = '0 0 12px rgba(157,111,245,0.2)'}
           >
             <Sparkles size={16} color={isAiPanelOpen ? '#fff' : '#c084fc'} />
             {isAiPanelOpen ? 'Close AI' : 'AI Architect'}
