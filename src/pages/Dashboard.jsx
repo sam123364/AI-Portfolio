@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { supabase } from '../lib/supabase';
 import useSimulationStore from '../store/useSimulationStore';
@@ -234,7 +235,7 @@ export default function Dashboard() {
       {holdings.length === 0 ? (
         <div className="glass-panel" style={{ padding: '48px', textAlign: 'center', borderRadius: '16px' }}>
           <h4 style={{ margin: '0 0 12px 0', fontSize: '1.2rem', color: 'var(--text-main)' }}>Your portfolio is empty</h4>
-          <p style={{ color: 'var(--text-muted)', margin: 0 }}>Head over to the Market to discover assets and execute your first trade.</p>
+          <p style={{ color: 'var(--text-muted)', margin: 0 }}>Choose a stock from the Market to make your first practice trade.</p><Link to="/market" style={{ display: 'inline-block', marginTop: '20px', color: 'var(--accent-primary)', fontWeight: 600 }}>Explore the market →</Link>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>

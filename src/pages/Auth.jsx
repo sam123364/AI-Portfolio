@@ -142,7 +142,7 @@ export default function Auth() {
             const active = isLogin === (i === 0);
             return (
               <button key={label} type="button"
-                onClick={() => { setIsLogin(i === 0); setErrorMsg(''); setSuccessMsg(''); }}
+                onClick={() => { setIsLogin(i === 0); setErrorMsg(''); }}
                 style={{
                   flex: 1, padding: '9px', border: 'none', borderRadius: '8px',
                   fontWeight: '600', fontSize: '0.875rem', cursor: 'pointer',

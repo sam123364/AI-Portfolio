@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import useAuthStore from './store/useAuthStore';
 import useThemeStore from './store/useThemeStore';
 import Layout from './components/layout/Layout';
@@ -12,7 +12,7 @@ import Academy from './pages/Academy';
 import Landing from './pages/Landing';
 import Auth from './pages/Auth';
 import LessonView from './pages/LessonView';
-import SplashScreen from './components/SplashScreen';
+
 import Chatbot from './components/Chatbot';
 
 const ProtectedRoute = ({ children }) => {
@@ -34,7 +34,7 @@ const ProtectedRoute = ({ children }) => {
 function App() {
   const initialize = useAuthStore((state) => state.initialize);
   const initializeTheme = useThemeStore((state) => state.initializeTheme);
-  const [showSplash, setShowSplash] = useState(true);
+
 
   useEffect(() => {
     initialize();
@@ -43,7 +43,7 @@ function App() {
 
   return (
     <>
-      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/auth" element={<Auth />} />

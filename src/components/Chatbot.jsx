@@ -10,7 +10,7 @@ const STORAGE_KEY = 'tradewise_chat_history';
 const INITIAL_MESSAGE = {
   role: 'assistant',
   title: 'Learning Assistant',
-  text: 'Ask about investing fundamentals (compounding, valuation, risk, market cycles) or how TradeWise features work. Works even before connecting your backend or signing in.',
+  text: 'Ask about investing fundamentals (compounding, valuation, risk, market cycles) or how TradeWise features work.',
 };
 
 export default function Chatbot() {
@@ -179,7 +179,7 @@ export default function Chatbot() {
             width: 'min(390px, calc(100vw - 24px))',
             height: 'min(540px, calc(100vh - 40px))',
             zIndex: 950,
-            background: 'var(--bg-modal)',
+            background: 'var(--bg-card)',
             border: '1px solid var(--border-hover)',
             borderRadius: '10px',
             boxShadow: 'var(--shadow-lg)',

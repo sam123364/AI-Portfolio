@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import useAuthStore from '../store/useAuthStore';
-import useSimulationStore from '../store/useSimulationStore';
+
 import { BrainCircuit, AlertTriangle, Loader, Layers, CheckCircle, XCircle, Lightbulb } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { getGradientForSymbol } from '../utils/assetMap';
 
 export default function Analysis() {
   const { user } = useAuthStore();
-  const { currentSimulatedDate } = useSimulationStore();
+
   const [profile, setProfile] = useState(null);
   const [holdings, setHoldings] = useState([]);
   const [pageLoading, setPageLoading] = useState(true);
@@ -79,10 +79,10 @@ export default function Analysis() {
     <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
       <div id="tour-analysis">
         <h2 style={{ marginBottom: '8px', fontSize: '2rem', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <BrainCircuit size={32} color="var(--accent-primary)" /> AI Portfolio Analysis
+          <BrainCircuit size={32} color="var(--accent-primary)" /> Portfolio Review
         </h2>
         <p style={{ color: 'var(--text-muted)', marginBottom: '32px' }}>
-          AI-powered health check tailored to your financial profile and risk tolerance.
+          Review your holdings, diversification, and fit with your financial profile.
         </p>
       </div>
 
@@ -90,7 +90,7 @@ export default function Analysis() {
         
         {/* Portfolio Score */}
         <div className="glass-panel" style={{ padding: '32px', borderRadius: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-          <h3 style={{ marginBottom: '24px', fontSize: '1.1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Portfolio Score</h3>
+          <h3 style={{ marginBottom: '24px', fontSize: '1.1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Portfolio Score</h3><p style={{ color: 'var(--text-muted)', fontSize: '.8rem', lineHeight: 1.5, marginBottom: '16px', textAlign: 'center' }}>AI-generated assessment. Read the feedback alongside the score to understand the result.</p>
           
           {aiLoading ? (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', padding: '20px 0' }}>
@@ -125,7 +125,7 @@ export default function Analysis() {
                 onClick={generateAnalysis}
                 style={{ padding: '12px 24px', background: 'var(--accent-primary)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', margin: '0 auto' }}
               >
-                Generate AI Analysis
+                Review portfolio
               </button>
             </div>
           )}
@@ -148,7 +148,7 @@ export default function Analysis() {
 
         {/* Strengths & Weaknesses */}
         <div className="glass-panel" style={{ padding: '24px', borderRadius: '16px' }}>
-          <h3 style={{ marginBottom: '16px' }}>AI Assessment</h3>
+          <h3 style={{ marginBottom: '16px' }}>Portfolio feedback</h3>
           
           {aiLoading ? (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '32px 0' }}>
@@ -190,7 +190,7 @@ export default function Analysis() {
             </>
           ) : (
             <div style={{ padding: '32px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.95rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
-              <span>Click the <strong>Generate AI Analysis</strong> button above to let our AI diagnose your portfolio's health, diversification, and growth potential.</span>
+              <span>Select <strong>Review portfolio</strong> to get feedback on your holdings and diversification.</span>
             </div>
           )}
         </div>
