@@ -51,15 +51,15 @@ export default function Academy() {
         </p>
 
         {/* Progress Bar */}
-        <div className="glass-panel" style={{ padding: '24px', borderRadius: '16px' }}>
+        <div className="glass-panel" style={{ padding: '20px 24px', borderRadius: '10px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', alignItems: 'center' }}>
-            <span style={{ fontWeight: '600', fontSize: '1.1rem' }}>Course Progress</span>
-            <span style={{ color: 'var(--accent-primary)', fontWeight: 'bold', fontSize: '1.1rem' }}>{progressPercentage}%</span>
+            <span style={{ fontWeight: '600', fontSize: '1rem' }}>Course Progress</span>
+            <span className="tabular-nums" style={{ color: 'var(--accent-primary)', fontWeight: 'bold', fontSize: '1rem' }}>{progressPercentage}%</span>
           </div>
-          <div style={{ width: '100%', height: '10px', background: 'rgba(255,255,255,0.1)', borderRadius: '5px', overflow: 'hidden' }}>
+          <div style={{ width: '100%', height: '10px', background: 'var(--bg-surface)', borderRadius: '5px', overflow: 'hidden' }}>
             <div style={{ 
               height: '100%', 
-              background: 'linear-gradient(90deg, var(--accent-primary), var(--accent-secondary))',
+              background: 'var(--accent-primary)',
               width: `${progressPercentage}%`,
               transition: 'width 0.5s ease-out'
             }} />

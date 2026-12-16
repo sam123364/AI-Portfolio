@@ -6,70 +6,70 @@ const TOUR_STEPS = [
   {
     route: '/dashboard',
     target: '#tour-logo',
-    title: 'Welcome to TradeWise! 🎉',
+    title: 'Welcome to TradeWise',
     description: 'This is TradeWise — your risk-free stock market simulator. Practice investing through 18 years of real Indian market history.',
     position: 'bottom'
   },
   {
     route: '/dashboard',
     target: '#tour-nav',
-    title: 'Navigation 🧭',
+    title: 'Navigation',
     description: 'Use these tabs to switch between your Portfolio dashboard, the Market to browse stocks, AI Analysis for portfolio health checks, and the Academy to learn investing.',
     position: 'bottom'
   },
   {
     route: '/dashboard',
     target: '#tour-metrics',
-    title: 'Portfolio Metrics 💰',
+    title: 'Portfolio Metrics',
     description: 'Your key financial stats at a glance — Net Worth, Market Value of holdings, Available Cash, and total Profit & Loss. These update in real-time as the simulation runs.',
     position: 'bottom'
   },
   {
     route: '/dashboard',
     target: '#tour-settings',
-    title: 'Settings & Time Machine ⚙️',
+    title: 'Settings & Time Machine',
     description: 'Open Settings to control the simulation engine. Start/pause time, change speed, jump to any date between 2005-2023, or reset your account. You can also start this tour from here!',
     position: 'bottom-end'
   },
   {
     route: '/dashboard',
     target: '#tour-profile',
-    title: 'Your Profile 👤',
+    title: 'Your Profile',
     description: 'View and edit your profile — update your username, income, expenses, and risk preferences. You can also log out from here.',
     position: 'bottom-end'
   },
   {
     route: '/market',
     target: '#tour-market-controls',
-    title: 'Market Controls 📊',
+    title: 'Market Controls',
     description: 'Sort stocks by top gainers, losers, or alphabetically. Choose timeframes from 1 week to 1 year. Use the AI Architect button to get monthly AI-powered investment recommendations.',
     position: 'bottom'
   },
   {
     route: '/market',
     target: '.asset-row',
-    title: 'Stock Cards 📈',
+    title: 'Stock Cards',
     description: 'Each card shows a company\'s current price and performance. Click any stock to see its candlestick chart, execute buy/sell trades, and set stop-loss orders.',
     position: 'top'
   },
   {
     route: '/analysis',
     target: '#tour-analysis',
-    title: 'AI Portfolio Analysis 🧠',
+    title: 'AI Portfolio Analysis',
     description: 'Get an AI health check of your portfolio. It scores your diversification, identifies strengths and weaknesses, and gives personalized improvement suggestions based on your risk profile.',
     position: 'top'
   },
   {
     route: '/academy',
     target: '#tour-academy',
-    title: 'Stock Market Academy 🎓',
+    title: 'Stock Market Academy',
     description: 'Learn investing fundamentals through interactive lessons — stocks, dividends, market crashes, diversification, and more. Your progress is saved automatically.',
     position: 'top'
   },
   {
     route: '/dashboard',
     target: '#tour-logo',
-    title: "You're Ready! 🚀",
+    title: "You're Ready",
     description: "Head to the Market, pick your first stock, and start building your portfolio! Pro tip: diversify across sectors and use stop-losses to protect your capital. Good luck!",
     position: 'bottom'
   }
@@ -250,10 +250,10 @@ export default function TourOverlay({ onEnd }) {
       {/* Tooltip card */}
       <div ref={tooltipRef} style={{ ...getTooltipStyle(), zIndex: 2002, pointerEvents: 'auto' }}>
         <div style={{
-          background: 'linear-gradient(180deg, rgba(18,18,28,0.98), rgba(10,10,18,0.98))',
-          border: '1px solid rgba(79, 142, 247, 0.2)',
-          borderRadius: '16px', overflow: 'hidden',
-          boxShadow: '0 20px 60px rgba(0,0,0,0.7), 0 0 30px rgba(79, 142, 247, 0.08)'
+          background: 'var(--bg-modal)',
+          border: '1px solid var(--border-hover)',
+          borderRadius: '14px', overflow: 'hidden',
+          boxShadow: 'var(--shadow-lg)'
         }}>
           {/* Progress bar */}
           <div style={{ display: 'flex', gap: '3px', padding: '14px 20px 0' }}>
@@ -326,13 +326,14 @@ export default function TourOverlay({ onEnd }) {
             <button 
               onClick={handleNext}
               style={{
-                padding: '8px 14px', borderRadius: '8px', border: 'none',
+                padding: '8px 14px', borderRadius: '8px',
                 background: step === TOUR_STEPS.length - 1 
-                  ? 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))' 
-                  : 'rgba(59, 130, 246, 0.15)',
-                color: 'white', cursor: 'pointer', fontWeight: '600', fontSize: '0.82rem',
+                  ? 'var(--accent-primary)' 
+                  : 'var(--accent-soft)',
+                color: step === TOUR_STEPS.length - 1 ? 'var(--text-on-accent)' : 'var(--accent-primary)',
+                cursor: 'pointer', fontWeight: '600', fontSize: '0.82rem',
                 display: 'flex', alignItems: 'center', gap: '4px', transition: 'all 0.2s',
-                border: step === TOUR_STEPS.length - 1 ? 'none' : '1px solid rgba(59, 130, 246, 0.3)'
+                border: step === TOUR_STEPS.length - 1 ? 'none' : '1px solid var(--border-hover)'
               }}
             >
               {step === TOUR_STEPS.length - 1 ? "Let's Go!" : 'Next'} <ChevronRight size={14} />

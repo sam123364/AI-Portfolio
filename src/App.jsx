@@ -13,6 +13,7 @@ import Landing from './pages/Landing';
 import Auth from './pages/Auth';
 import LessonView from './pages/LessonView';
 import SplashScreen from './components/SplashScreen';
+import Chatbot from './components/Chatbot';
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuthStore();
@@ -56,6 +57,7 @@ function App() {
           <Route path="/academy/:id" element={<LessonView />} />
         </Route>
       </Routes>
+      <Chatbot />
     </>
   );
 }

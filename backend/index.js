@@ -493,6 +493,66 @@ app.get('/api/market/:symbol', (req, res) => {
 
 // Discover all available symbols is moved above.
 
+// Learning & Portfolio Assistant Chat Endpoint
+app.post('/api/chat', async (req, res) => {
+  const { message, context = {}, history = [] } = req.body || {};
+
+  if (!message || typeof message !== 'string') {
+    return res.status(400).json({ error: 'Message is required.' });
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY || process.env.AI_API_KEY;
+  if (!apiKey) {
+    return res.json({ reply: null, fallback: true, reason: 'missing_api_key' });
+  }
+
+  try {
+    const ai = new GoogleGenAI({ apiKey });
+    const recentHistory = Array.isArray(history)
+      ? history
+          .slice(-6)
+          .map((m) => `${m.role === 'user' ? 'Learner' : 'Assistant'}: ${m.text}`)
+          .join('\n')
+      : '';
+
+    const simDateStr = context.simulatedDate
+      ? new Date(context.simulatedDate).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })
+      : 'Not active';
+
+    const prompt = `You are the TradeWise Learning Assistant—a clear, practical equity-investing tutor inside a risk-free Indian stock market simulator (47 Nifty 50 stocks, daily history from 2005 to 2023).
+
+APP CONTEXT:
+- Current route: ${context.route || '/'}
+- Simulated date: ${simDateStr}
+- Auth status: ${context.isAuthenticated ? 'Signed in' : 'Guest / browsing'}
+
+GUIDELINES:
+- Teach concepts clearly in plain language (compounding, P/E, debt-to-equity, diversification, RSI, candlestick charts, market cycles, stop-loss orders, monthly surplus accrual, and Trade Post-Mortems).
+- Never give real-money financial advice or promise returns; frame examples around learning and simulated practice.
+- Keep answers concise (3-6 sentences or short bullet points) and free of emojis.
+- When relevant, mention which TradeWise section helps (Market, AI Analysis, Academy, or Settings > Time Machine).
+
+${recentHistory ? `RECENT CONVERSATION:\n${recentHistory}\n` : ''}
+Learner: ${message}
+Assistant:`;
+
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: prompt,
+    });
+
+    const reply = (response.text || '').trim();
+    if (!reply) {
+      return res.json({ reply: null, fallback: true, reason: 'empty_response' });
+    }
+
+    res.json({ reply, fallback: false, source: 'gemini' });
+  } catch (error) {
+    console.error('AI Chat Error:', error);
+    res.json({ reply: null, fallback: true, reason: 'api_error' });
+  }
+});
+
 initializeCache();
 app.listen(PORT, () => {
   console.log(`PortfolioSim Backend is running on port ${PORT}`);

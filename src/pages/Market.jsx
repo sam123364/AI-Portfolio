@@ -205,17 +205,16 @@ export default function Market() {
           <button 
             onClick={() => setIsAiPanelOpen(!isAiPanelOpen)}
             style={{
-              background: isAiPanelOpen ? 'rgba(157,111,245,0.35)' : 'linear-gradient(135deg, rgba(157,111,245,0.2), rgba(79,142,247,0.2))',
-              border: '1px solid rgba(157,111,245,0.4)',
-              color: 'white', padding: '9px 16px', borderRadius: '8px',
+              background: isAiPanelOpen ? 'var(--accent-primary)' : 'var(--accent-soft)',
+              border: '1px solid var(--border-hover)',
+              color: isAiPanelOpen ? 'var(--text-on-accent)' : 'var(--accent-primary)',
+              padding: '9px 16px', borderRadius: '8px',
               display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer',
-              fontWeight: '600', fontSize: '0.875rem', transition: 'all 0.3s',
-              boxShadow: '0 0 12px rgba(157,111,245,0.2)', whiteSpace: 'nowrap'
+              fontWeight: '600', fontSize: '0.875rem', transition: 'all 0.2s',
+              whiteSpace: 'nowrap'
             }}
-            onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 0 20px rgba(157,111,245,0.5)'}
-            onMouseOut={(e) => e.currentTarget.style.boxShadow = '0 0 12px rgba(157,111,245,0.2)'}
           >
-            <Sparkles size={16} color={isAiPanelOpen ? '#fff' : '#c084fc'} />
+            <Sparkles size={16} />
             {isAiPanelOpen ? 'Close AI' : 'AI Architect'}
           </button>
 
@@ -245,11 +244,11 @@ export default function Market() {
       {/* Inline AI Panel */}
       {isAiPanelOpen && (
         <div className="glass-panel animate-fade-in-up" style={{ 
-          marginBottom: '32px', padding: '32px', borderRadius: '16px', 
-          background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(59, 130, 246, 0.05))',
-          border: '1px solid rgba(139, 92, 246, 0.3)'
+          marginBottom: '32px', padding: '32px', borderRadius: '14px', 
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-hover)'
         }}>
-          <h2 style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px', color: '#c084fc' }}>
+          <h2 style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px', color: 'var(--accent-primary)' }}>
             <Sparkles size={24} /> AI Portfolio Architect
           </h2>
 
@@ -259,12 +258,12 @@ export default function Market() {
                 Our AI will analyze the current market conditions against your financial profile and determine how much to invest this month and in which stocks.
               </p>
               <p style={{ color: 'var(--text-muted)', marginBottom: '24px', fontSize: '0.85rem', fontStyle: 'italic' }}>
-                ⏳ You can use this once per simulated month. The AI considers your income, savings, risk appetite, and market conditions.
+                You can use this once per simulated month. The AI considers your income, savings, risk appetite, and market conditions.
               </p>
               
               <button 
                 onClick={fetchAiRecommendation}
-                style={{ padding: '16px 32px', background: 'var(--accent-primary)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '1.1rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                style={{ padding: '14px 28px', background: 'var(--accent-primary)', color: 'var(--text-on-accent)', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
               >
                 <BrainCircuit size={20} /> Get Monthly AI Plan
               </button>
@@ -273,8 +272,8 @@ export default function Market() {
 
           {aiLoading && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '48px 0' }}>
-              <Loader size={48} className="spin" color="#c084fc" style={{ marginBottom: '16px' }} />
-              <h3 style={{ color: '#c084fc' }}>Architecting your portfolio...</h3>
+              <Loader size={48} className="spin" color="var(--accent-primary)" style={{ marginBottom: '16px' }} />
+              <h3 style={{ color: 'var(--accent-primary)' }}>Architecting your portfolio...</h3>
             </div>
           )}
 
@@ -311,9 +310,9 @@ export default function Market() {
                   const qty = price > 0 ? Math.floor(alloc / price) : 0;
 
                   return (
-                    <div key={i} style={{ padding: '16px', backgroundColor: 'rgba(139, 92, 246, 0.08)', border: '1px solid rgba(139, 92, 246, 0.25)', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div key={i} style={{ padding: '16px', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <strong style={{ fontSize: '1.1rem', color: '#c084fc' }}>{rec.symbol}</strong>
+                        <strong style={{ fontSize: '1.1rem', color: 'var(--accent-primary)' }}>{rec.symbol}</strong>
                         <span style={{ fontSize: '0.85rem', fontWeight: 'bold' }}>{qty} × ₹{price.toFixed(0)}</span>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -354,7 +353,7 @@ export default function Market() {
               className="glass-panel asset-row"
               style={{ justifyContent: 'space-between' }}
               onMouseOver={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(79,142,247,0.3)';
+                e.currentTarget.style.borderColor = 'var(--border-hover)';
                 e.currentTarget.style.background = 'var(--bg-card-hover)';
               }}
               onMouseOut={(e) => {

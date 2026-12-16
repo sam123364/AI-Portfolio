@@ -109,20 +109,20 @@ export default function LessonView() {
             <span style={{ display: 'block', marginTop: '12px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{imageMatch[1]}</span>
           </div>
         );
-      } else if (line.startsWith('> 💡 PRO-TIP:')) {
+      } else if (line.startsWith('> PRO-TIP:') || line.startsWith('> 💡 PRO-TIP:')) {
         flushList();
         elements.push(
-          <div key={`tip-${idx}`} style={{ margin: '24px 0', padding: '16px 20px', background: 'rgba(16, 185, 129, 0.1)', borderLeft: '4px solid var(--success)', borderRadius: '0 8px 8px 0' }}>
-            <strong style={{ color: 'var(--success)', display: 'block', marginBottom: '8px' }}>💡 PRO-TIP</strong>
-            <p style={{ margin: 0, color: 'var(--text-main)' }}>{parseBold(line.replace('> 💡 PRO-TIP:', ''))}</p>
+          <div key={`tip-${idx}`} style={{ margin: '24px 0', padding: '16px 20px', background: 'var(--success-glow)', borderLeft: '4px solid var(--success)', borderRadius: '0 8px 8px 0' }}>
+            <strong style={{ color: 'var(--success)', display: 'block', marginBottom: '8px', fontSize: '0.85rem', letterSpacing: '0.04em' }}>PRO-TIP</strong>
+            <p style={{ margin: 0, color: 'var(--text-main)' }}>{parseBold(line.replace(/^> (?:💡 )?PRO-TIP:/, ''))}</p>
           </div>
         );
-      } else if (line.startsWith('> ⚠️ WARNING:')) {
+      } else if (line.startsWith('> WARNING:') || line.startsWith('> ⚠️ WARNING:')) {
         flushList();
         elements.push(
-          <div key={`warn-${idx}`} style={{ margin: '24px 0', padding: '16px 20px', background: 'rgba(239, 68, 68, 0.1)', borderLeft: '4px solid #ef4444', borderRadius: '0 8px 8px 0' }}>
-            <strong style={{ color: '#ef4444', display: 'block', marginBottom: '8px' }}>⚠️ WARNING</strong>
-            <p style={{ margin: 0, color: 'var(--text-main)' }}>{parseBold(line.replace('> ⚠️ WARNING:', ''))}</p>
+          <div key={`warn-${idx}`} style={{ margin: '24px 0', padding: '16px 20px', background: 'var(--danger-glow)', borderLeft: '4px solid var(--danger)', borderRadius: '0 8px 8px 0' }}>
+            <strong style={{ color: 'var(--danger)', display: 'block', marginBottom: '8px', fontSize: '0.85rem', letterSpacing: '0.04em' }}>WARNING</strong>
+            <p style={{ margin: 0, color: 'var(--text-main)' }}>{parseBold(line.replace(/^> (?:⚠️ )?WARNING:/, ''))}</p>
           </div>
         );
       } else if (line === '[CHART:COMPOUNDING]') {
@@ -303,16 +303,16 @@ export default function LessonView() {
                 <button 
                   onClick={() => navigate(lesson.action.path)}
                   style={{
-                    display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 48px',
-                    background: 'linear-gradient(135deg, #8b5cf6, #d946ef)',
-                    color: 'white', border: 'none', borderRadius: '100px', cursor: 'pointer',
-                    fontWeight: '800', fontSize: '1.15rem', boxShadow: '0 8px 30px rgba(139, 92, 246, 0.4)',
-                    transition: 'all 0.2s'
+                    display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 36px',
+                    background: 'var(--accent-primary)',
+                    color: 'var(--text-on-accent)', border: 'none', borderRadius: '10px', cursor: 'pointer',
+                    fontWeight: '700', fontSize: '1.05rem',
+                    transition: 'transform 0.2s, opacity 0.2s'
                   }}
-                  onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(139, 92, 246, 0.6)'; }}
-                  onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 30px rgba(139, 92, 246, 0.4)'; }}
+                  onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.opacity = '0.92'; }}
+                  onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.opacity = '1'; }}
                 >
-                  {lesson.action.label} <ArrowRight size={24} />
+                  {lesson.action.label} <ArrowRight size={20} />
                 </button>
               )}
             </>
@@ -321,13 +321,13 @@ export default function LessonView() {
               onClick={handleMarkCompleted}
               disabled={updating}
               style={{
-                display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 40px',
-                background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-                color: 'white', border: 'none', borderRadius: '100px', cursor: updating ? 'wait' : 'pointer',
-                fontWeight: 'bold', fontSize: '1.1rem', boxShadow: '0 8px 30px rgba(59, 130, 246, 0.3)',
-                transition: 'transform 0.2s', opacity: updating ? 0.7 : 1
+                display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 36px',
+                background: 'var(--accent-primary)',
+                color: 'var(--text-on-accent)', border: 'none', borderRadius: '10px', cursor: updating ? 'wait' : 'pointer',
+                fontWeight: 'bold', fontSize: '1.05rem',
+                transition: 'transform 0.2s, opacity 0.2s', opacity: updating ? 0.7 : 1
               }}
-              onMouseOver={(e) => !updating && (e.currentTarget.style.transform = 'translateY(-2px)')}
+              onMouseOver={(e) => !updating && (e.currentTarget.style.transform = 'translateY(-1px)')}
               onMouseOut={(e) => !updating && (e.currentTarget.style.transform = 'translateY(0)')}
             >
               <CheckCircle2 size={24} /> 

@@ -250,7 +250,7 @@ export default function Dashboard() {
                 className="glass-panel asset-row"
                 style={{ justifyContent: 'space-between', flexWrap: 'wrap', cursor: 'pointer' }}
                 onClick={() => setSelectedHolding(asset)}
-                onMouseOver={(e) => { e.currentTarget.style.borderColor = 'rgba(79,142,247,0.25)'; e.currentTarget.style.background = 'var(--bg-card-hover)'; }}
+                onMouseOver={(e) => { e.currentTarget.style.borderColor = 'var(--border-hover)'; e.currentTarget.style.background = 'var(--bg-card-hover)'; }}
                 onMouseOut={(e) => { e.currentTarget.style.borderColor = 'var(--border-color)'; e.currentTarget.style.background = 'var(--bg-card)'; }}
               >
                 {/* Left: Logo & Name */}
@@ -271,11 +271,11 @@ export default function Dashboard() {
                 <div style={{ display: 'flex', gap: '20px', flex: '1 1 160px', flexWrap: 'wrap' }}>
                   <div>
                     <span style={{ display: 'block', fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '2px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Avg Cost</span>
-                    <span style={{ fontSize: '1rem', fontWeight: '700' }}>₹{asset.average_buy_price.toFixed(2)}</span>
+                    <span className="tabular-nums" style={{ fontSize: '0.95rem', fontWeight: '600' }}>₹{asset.average_buy_price.toFixed(2)}</span>
                   </div>
                   <div>
                     <span style={{ display: 'block', fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '2px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>LTP</span>
-                    <span style={{ fontSize: '1rem', fontWeight: '700' }}>₹{currentPrice.toFixed(2)}</span>
+                    <span className="tabular-nums" style={{ fontSize: '0.95rem', fontWeight: '600' }}>₹{currentPrice.toFixed(2)}</span>
                   </div>
                 </div>
 
@@ -350,7 +350,7 @@ function InsightModal({ holding, marketPrice, transactions, userProfile, current
         <p style={{ color: 'var(--text-muted)', margin: '0 0 24px 0' }}>AI-driven analysis and insights for your position.</p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', marginBottom: '24px' }}>
-          <div style={{ background: 'rgba(255,255,255,0.03)', padding: '20px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+          <div style={{ background: 'var(--bg-surface)', padding: '20px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
             <h4 style={{ margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-main)' }}><Info size={16}/> Core Details</h4>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}><span style={{ color: 'var(--text-muted)' }}>Ticker</span> <strong>{holding.symbol}</strong></div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}><span style={{ color: 'var(--text-muted)' }}>First Purchase</span> <strong>{new Date(firstTxDate).toLocaleDateString()}</strong></div>
@@ -359,7 +359,7 @@ function InsightModal({ holding, marketPrice, transactions, userProfile, current
             <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-muted)' }}>Total Invested</span> <strong>₹{invested.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</strong></div>
           </div>
 
-          <div style={{ background: 'rgba(255,255,255,0.03)', padding: '20px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+          <div style={{ background: 'var(--bg-surface)', padding: '20px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
             <h4 style={{ margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-main)' }}><BarChart2 size={16}/> Performance Metrics</h4>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}><span style={{ color: 'var(--text-muted)' }}>Current Value</span> <strong>₹{assetValue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</strong></div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}><span style={{ color: 'var(--text-muted)' }}>Profit/Loss</span> <strong style={{ color: pnl >= 0 ? 'var(--success)' : 'var(--danger)' }}>{pnl >= 0 ? '+' : ''}₹{pnl.toLocaleString('en-IN', { maximumFractionDigits: 0 })} ({pnlPct.toFixed(2)}%)</strong></div>
@@ -369,11 +369,11 @@ function InsightModal({ holding, marketPrice, transactions, userProfile, current
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '24px' }}>
-          <div style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+          <div style={{ background: 'var(--bg-surface)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '4px', fontWeight: 'bold' }}>Stock Risk Score</div>
             <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: insights.assetRisk > 70 ? 'var(--danger)' : (insights.assetRisk < 40 ? 'var(--success)' : 'var(--accent-secondary)') }}>{insights.assetRisk}/100</div>
           </div>
-          <div style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+          <div style={{ background: 'var(--bg-surface)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '4px', fontWeight: 'bold' }}>Profile Suitability</div>
             <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: insights.suitability > 70 ? 'var(--success)' : (insights.suitability < 40 ? 'var(--danger)' : 'var(--accent-primary)') }}>{insights.suitability}% Match</div>
           </div>
@@ -381,20 +381,20 @@ function InsightModal({ holding, marketPrice, transactions, userProfile, current
 
         <h3 style={{ margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}><ShieldAlert size={20} color="var(--accent-secondary)" /> Learning Insights</h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px' }}>
-          <div style={{ background: 'rgba(255,255,255,0.02)', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid #8b5cf6' }}>
+          <div style={{ background: 'var(--bg-surface)', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid var(--accent-primary)' }}>
             <strong style={{ display: 'block', marginBottom: '4px', fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Outcome Reason</strong>
             <span>{insights.reason}</span>
           </div>
-          <div style={{ background: 'rgba(255,255,255,0.02)', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid #3b82f6' }}>
+          <div style={{ background: 'var(--bg-surface)', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid var(--accent-secondary)' }}>
             <strong style={{ display: 'block', marginBottom: '4px', fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Pattern Recognition</strong>
             <span>{insights.pattern}</span>
           </div>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <div style={{ flex: 1, minWidth: '200px', background: 'rgba(255,255,255,0.02)', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid #ef4444' }}>
+            <div style={{ flex: 1, minWidth: '200px', background: 'var(--bg-surface)', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid var(--danger)' }}>
               <strong style={{ display: 'block', marginBottom: '4px', fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Risk Lesson</strong>
               <span>{insights.riskLesson}</span>
             </div>
-            <div style={{ flex: 1, minWidth: '200px', background: 'rgba(255,255,255,0.02)', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid #10b981' }}>
+            <div style={{ flex: 1, minWidth: '200px', background: 'var(--bg-surface)', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid var(--success)' }}>
               <strong style={{ display: 'block', marginBottom: '4px', fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Timing Lesson</strong>
               <span>{insights.timingLesson}</span>
             </div>
@@ -402,12 +402,12 @@ function InsightModal({ holding, marketPrice, transactions, userProfile, current
         </div>
 
         <h3 style={{ margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}><BookOpen size={20} color="var(--accent-primary)" /> Educational Takeaways</h3>
-        <div style={{ background: 'rgba(79, 142, 247, 0.05)', border: '1px solid rgba(79, 142, 247, 0.2)', padding: '20px', borderRadius: '12px' }}>
+        <div style={{ background: 'var(--accent-soft)', border: '1px solid var(--border-hover)', padding: '20px', borderRadius: '12px' }}>
           <div style={{ marginBottom: '12px' }}>
             <span style={{ fontWeight: 'bold', color: 'var(--accent-primary)' }}>Key Takeaway:</span> {insights.takeaway}
           </div>
           <div>
-            <span style={{ fontWeight: 'bold', color: '#c084fc' }}>Strategy Tweak:</span> {insights.tweak}
+            <span style={{ fontWeight: 'bold', color: 'var(--accent-secondary)' }}>Strategy Tweak:</span> {insights.tweak}
           </div>
         </div>
       </div>

@@ -96,62 +96,89 @@ export default function Auth() {
 
   return (
     <div style={{
-      minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'var(--bg-dark)', color: 'var(--text-main)', padding: '20px'
+      minHeight: '100vh', display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+      background: 'var(--bg-dark)', color: 'var(--text-main)'
     }}>
+      {/* Left Context Panel */}
       <div style={{
-        background: 'rgba(10, 10, 22, 0.85)',
-        backdropFilter: 'blur(24px)',
-        padding: '48px 40px',
-        borderRadius: '20px',
-        border: '1px solid rgba(255,255,255,0.07)',
-        width: '100%', maxWidth: '420px',
-        boxShadow: '0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(79,142,247,0.05)',
-        animation: 'fadeInScale 0.4s cubic-bezier(0.16,1,0.3,1) forwards'
+        padding: 'clamp(32px, 6vw, 64px)',
+        borderRight: '1px solid var(--border-color)',
+        display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+        background: 'var(--bg-card)'
       }}>
-        {/* Logo */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '36px', justifyContent: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div style={{
-            width: '36px', height: '36px',
-            background: 'linear-gradient(135deg, #4f8ef7, #9d6ff5)',
-            borderRadius: '10px',
+            width: '30px', height: '30px',
+            background: 'var(--accent-primary)',
+            borderRadius: '6px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontWeight: '800', fontSize: '0.85rem', color: 'white',
-            boxShadow: '0 0 20px rgba(79,142,247,0.4)'
+            fontWeight: '700', fontSize: '0.78rem', color: 'var(--text-on-accent)'
           }}>TW</div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: '700', margin: 0, letterSpacing: '-0.03em' }}>
-            Trade<span style={{ color: '#4f8ef7' }}>Wise</span>
-          </h2>
+          <span style={{ fontSize: '1.15rem', fontWeight: '700', letterSpacing: '-0.02em' }}>
+            TradeWise
+          </span>
         </div>
 
+        <div style={{ maxWidth: '440px', margin: '48px 0' }}>
+          <div className="tabular-nums" style={{ fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-subtle)', marginBottom: '14px' }}>
+            Historical Equity Simulator
+          </div>
+          <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 500, fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', lineHeight: 1.18, marginBottom: '18px' }}>
+            Test your portfolio discipline across real market regimes.
+          </h1>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '24px' }}>
+            Sign in or create an account to configure your cashflow profile, run historical simulations from 2005 to 2023, and review trade post-mortems.
+          </p>
+          <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '16px', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+            <div>47 Nifty 50 equities with daily OHLCV history</div>
+            <div>Automated monthly surplus accrual &amp; stop-loss execution</div>
+            <div>5 switchable interface themes including light editorial mode</div>
+          </div>
+        </div>
+
+        <div style={{ fontSize: '0.8rem', color: 'var(--text-subtle)' }}>
+          TradeWise · Simulated market environment
+        </div>
+      </div>
+
+      {/* Right Form Panel */}
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        padding: 'clamp(28px, 5vw, 56px)'
+      }}>
+      <div style={{
+        width: '100%', maxWidth: '400px',
+        animation: 'fadeInScale 0.3s cubic-bezier(0.16,1,0.3,1) forwards'
+      }}>
         {/* Title + subtitle */}
-        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <h3 style={{ fontSize: '1.4rem', fontWeight: '700', margin: '0 0 6px', letterSpacing: '-0.02em' }}>
-            {isLogin ? 'Welcome back' : 'Create your account'}
-          </h3>
+        <div style={{ marginBottom: '24px' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: '700', margin: '0 0 6px', letterSpacing: '-0.02em' }}>
+            {isLogin ? 'Sign in to TradeWise' : 'Create your account'}
+          </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>
-            {isLogin ? 'Sign in to your portfolio' : 'Start your investing journey today'}
+            {isLogin ? 'Enter your credentials to open your portfolio' : 'Set up your simulator credentials below'}
           </p>
         </div>
 
         {/* Mode toggle tabs */}
         <div style={{
-          display: 'flex', marginBottom: '28px',
-          background: 'rgba(255,255,255,0.04)', borderRadius: '10px', padding: '4px',
-          border: '1px solid rgba(255,255,255,0.06)'
+          display: 'flex', marginBottom: '24px',
+          background: 'var(--bg-surface)', borderRadius: '8px', padding: '4px',
+          border: '1px solid var(--border-color)'
         }}>
           {['Sign In', 'Register'].map((label, i) => {
             const active = isLogin === (i === 0);
             return (
               <button key={label} type="button"
-                onClick={() => { setIsLogin(i === 0); setErrorMsg(''); setSuccessMsg(''); }}
+                onClick={() => { setIsLogin(i === 0); setErrorMsg(''); }}
                 style={{
-                  flex: 1, padding: '9px', border: 'none', borderRadius: '8px',
+                  flex: 1, padding: '8px', border: 'none', borderRadius: '6px',
                   fontWeight: '600', fontSize: '0.875rem', cursor: 'pointer',
-                  transition: 'all 0.2s',
-                  background: active ? 'linear-gradient(135deg, rgba(79,142,247,0.2), rgba(157,111,245,0.15))' : 'transparent',
-                  color: active ? '#7bb3fa' : 'var(--text-muted)',
-                  boxShadow: active ? '0 0 0 1px rgba(79,142,247,0.2)' : 'none'
+                  transition: 'all 0.15s',
+                  background: active ? 'var(--bg-card)' : 'transparent',
+                  color: active ? 'var(--text-main)' : 'var(--text-muted)',
+                  boxShadow: active ? 'var(--shadow-sm)' : 'none'
                 }}
               >{label}</button>
             );
@@ -192,13 +219,13 @@ export default function Auth() {
                   <select 
                     value={country} 
                     onChange={(e) => { setCountry(e.target.value); setDocumentNumber(''); }}
-                    style={{ ...inputStyle, colorScheme: 'dark' }}
+                    style={{ ...inputStyle, colorScheme: 'inherit' }}
                   >
-                    <option value="IN" style={{ background: '#1a1a2e', color: '#fff' }}>🇮🇳 India</option>
-                    <option value="US" style={{ background: '#1a1a2e', color: '#fff' }}>🇺🇸 USA</option>
-                    <option value="UK" style={{ background: '#1a1a2e', color: '#fff' }}>🇬🇧 UK</option>
-                    <option value="CA" style={{ background: '#1a1a2e', color: '#fff' }}>🇨🇦 Canada</option>
-                    <option value="AU" style={{ background: '#1a1a2e', color: '#fff' }}>🇦🇺 Australia</option>
+                    <option value="IN" style={{ background: 'var(--bg-modal)', color: 'var(--text-main)' }}>IN - India</option>
+                    <option value="US" style={{ background: 'var(--bg-modal)', color: 'var(--text-main)' }}>US - USA</option>
+                    <option value="UK" style={{ background: 'var(--bg-modal)', color: 'var(--text-main)' }}>UK - United Kingdom</option>
+                    <option value="CA" style={{ background: 'var(--bg-modal)', color: 'var(--text-main)' }}>CA - Canada</option>
+                    <option value="AU" style={{ background: 'var(--bg-modal)', color: 'var(--text-main)' }}>AU - Australia</option>
                   </select>
                 </div>
                 <div style={{ flex: '2' }}>
@@ -289,18 +316,19 @@ export default function Auth() {
           )}
           <button type="submit" disabled={loading} style={{
             marginTop: '8px',
-            padding: '13px',
-            background: loading ? 'rgba(79,142,247,0.5)' : 'linear-gradient(135deg, #4f8ef7, #9d6ff5)',
-            color: 'white', border: 'none', borderRadius: '10px',
-            fontWeight: '700', fontSize: '0.95rem',
+            padding: '12px',
+            background: 'var(--accent-primary)',
+            opacity: loading ? 0.6 : 1,
+            color: 'var(--text-on-accent)', border: 'none', borderRadius: '6px',
+            fontWeight: '600', fontSize: '0.95rem',
             cursor: loading ? 'not-allowed' : 'pointer',
-            transition: 'all 0.2s',
-            boxShadow: loading ? 'none' : '0 0 20px rgba(79,142,247,0.3)',
+            transition: 'opacity 0.2s',
             letterSpacing: '-0.01em'
           }}>
-            {loading ? 'Processing...' : isLogin ? 'Sign In →' : 'Create Account →'}
+            {loading ? 'Processing...' : isLogin ? 'Sign In' : 'Create Account'}
           </button>
         </form>
+      </div>
       </div>
     </div>
   );
@@ -309,10 +337,10 @@ export default function Auth() {
 const inputStyle = {
   width: '100%',
   padding: '12px 16px',
-  background: 'rgba(255,255,255,0.04)',
-  border: '1px solid rgba(255,255,255,0.08)',
+  background: 'var(--bg-surface)',
+  border: '1px solid var(--border-color)',
   borderRadius: '10px',
-  color: '#e8eaf6',
+  color: 'var(--text-main)',
   outline: 'none',
   fontSize: '0.95rem',
   transition: 'border-color 0.2s',

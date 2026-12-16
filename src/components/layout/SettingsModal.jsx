@@ -59,7 +59,7 @@ export default function SettingsModal({ onClose, onStartTour }) {
   };
 
   const handleReset = async () => {
-    const confirmed = window.confirm('⚠️ Are you sure you want to reset your account?\n\nThis will:\n• Reset your balance, salary, and expenses\n• Delete all your holdings and transactions\n• Reset your tutorial progress\n• Take you back to the onboarding screen\n\nThis action cannot be undone.');
+    const confirmed = window.confirm('Are you sure you want to reset your account?\n\nThis will:\n• Reset your balance, salary, and expenses\n• Delete all your holdings and transactions\n• Reset your tutorial progress\n• Take you back to the onboarding screen\n\nThis action cannot be undone.');
     if (!confirmed) return;
     const doubleConfirm = window.confirm('This is your last chance. All your portfolio data will be permanently deleted. Continue?');
     if (!doubleConfirm) return;
@@ -80,7 +80,7 @@ export default function SettingsModal({ onClose, onStartTour }) {
   };
 
   const handleDelete = async () => {
-    const confirmed = window.confirm('🚨 DANGER: Are you sure you want to permanently delete your account?\n\nThis will:\n• Delete your entire profile\n• Delete all holdings and transactions\n• Remove your account completely\n\nThis action is IRREVERSIBLE.');
+    const confirmed = window.confirm('DANGER: Are you sure you want to permanently delete your account?\n\nThis will:\n• Delete your entire profile\n• Delete all holdings and transactions\n• Remove your account completely\n\nThis action is IRREVERSIBLE.');
     if (!confirmed) return;
     const doubleConfirm = window.confirm('Final confirmation: Are you absolutely sure you want to delete your account forever?');
     if (!doubleConfirm) return;
@@ -218,10 +218,10 @@ export default function SettingsModal({ onClose, onStartTour }) {
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
               {[
-                { id: 'midnight', label: 'Midnight Purple' },
+                { id: 'midnight', label: 'Midnight Slate' },
                 { id: 'wallstreet', label: 'Wall Street Classic' },
                 { id: 'oled', label: 'OLED Pitch Black' },
-                { id: 'cyberpunk', label: 'Neon Cyberpunk' },
+                { id: 'cyberpunk', label: 'Terminal Teal' },
                 { id: 'arctic', label: 'Arctic / Nord' }
               ].map((t) => (
                 <button

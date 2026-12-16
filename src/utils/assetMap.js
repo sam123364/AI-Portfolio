@@ -55,13 +55,15 @@ export function getLogoUrl(symbol) {
 }
 
 export function getGradientForSymbol(symbol) {
+  const palette = [
+    '#1e3a5f', '#1e4620', '#4a2c18', '#2d3748',
+    '#1a365d', '#285e61', '#3c366b', '#4a2545'
+  ];
   let hash = 0;
   for (let i = 0; i < symbol.length; i++) {
     hash = symbol.charCodeAt(i) + ((hash << 5) - hash);
   }
-  const h1 = Math.abs(hash) % 360;
-  const h2 = (h1 + 40) % 360;
-  return `linear-gradient(135deg, hsl(${h1}, 70%, 40%), hsl(${h2}, 70%, 20%))`;
+  return palette[Math.abs(hash) % palette.length];
 }
 
 export const ASSET_DESCRIPTIONS = {

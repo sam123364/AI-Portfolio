@@ -65,7 +65,7 @@ export const LESSONS = [
       
       Simple interest pays you returns only on your principal amount. **Compounding** happens when the returns on your investments start generating their own returns. It is the snowball effect applied to money.
 
-      > 💡 PRO-TIP: Warren Buffett made 99% of his wealth AFTER his 50th birthday. That is not because he suddenly became a better investor, but because his capital base had compounded for 40 years prior.
+      > PRO-TIP: Warren Buffett made 99% of his wealth AFTER his 50th birthday. That is not because he suddenly became a better investor, but because his capital base had compounded for 40 years prior.
 
       ### The Exponential Curve (Interactive)
       Let's look at the math. If you invest a lump sum of ₹1,00,000 in a NIFTY 50 ETF at a realistic 15% annual return, hover over the chart below to see the exponential growth:
@@ -74,7 +74,7 @@ export const LESSONS = [
 
       Notice the exponential nature of the curve. It took 10 years to make the first ₹3 Lakh in profit, but between Year 20 and Year 30, the portfolio grew by nearly ₹50 Lakhs doing absolutely nothing new. 
 
-      > ⚠️ WARNING: Compounding works both ways. If you are paying 36% annual interest on credit card debt, compounding is working aggressively against you, destroying your wealth at the exact same exponential rate.
+      > WARNING: Compounding works both ways. If you are paying 36% annual interest on credit card debt, compounding is working aggressively against you, destroying your wealth at the exact same exponential rate.
 
       ### The Ultimate Weapon: Time
       Because compounding is an exponential function, **time** is the most powerful weapon an investor possesses—far more powerful than a high salary. 
@@ -92,7 +92,7 @@ export const LESSONS = [
       ### Price vs Value
       Warren Buffett's golden rule is simple: *"Price is what you pay. Value is what you get."* Just because a stock's price is going up rapidly does not mean it is a good investment. 
 
-      > ⚠️ WARNING: Never buy a stock purely based on its price tag. A ₹50 stock might be vastly more expensive than a ₹5,000 stock if the ₹50 company is bleeding cash and drowning in debt.
+      > WARNING: Never buy a stock purely based on its price tag. A ₹50 stock might be vastly more expensive than a ₹5,000 stock if the ₹50 company is bleeding cash and drowning in debt.
 
       ### Reading the Financials (Interactive)
       To analyze a company, you must look at its financial statements. Revenue growth is meaningless if it doesn't translate to net profit and free cash flow. 
@@ -105,7 +105,7 @@ export const LESSONS = [
       - **ROE (Return on Equity):** Measures how efficiently management uses shareholders' capital to generate profit. Consistently high ROE (15%+) without excessive debt is a hallmark of an elite business.
       - **Free Cash Flow (FCF):** Net income can be manipulated by accounting tricks. Free Cash Flow is the actual, hard cash left over. It is the truest measure of profitability.
 
-      > 💡 PRO-TIP: Always check the Debt-to-Equity Ratio. A company with massive debt might go bankrupt during an economic downturn because it cannot meet its interest payments. Look for companies with a ratio of less than 1.0.
+      > PRO-TIP: Always check the Debt-to-Equity Ratio. A company with massive debt might go bankrupt during an economic downturn because it cannot meet its interest payments. Look for companies with a ratio of less than 1.0.
     `
   },
   {
@@ -196,7 +196,7 @@ export const LESSONS = [
       ### The Inevitable Rhythm
       The stock market does not move in a straight line. It moves in cyclical waves driven by macroeconomic conditions, central bank policies, and extreme human psychology. 
 
-      > 💡 PRO-TIP: Understanding these cycles is the only way to prevent yourself from panicking at the worst possible times. The market is a mechanism for transferring wealth from the impatient to the patient.
+      > PRO-TIP: Understanding these cycles is the only way to prevent yourself from panicking at the worst possible times. The market is a mechanism for transferring wealth from the impatient to the patient.
 
       ### The Anatomy of a Bubble (Interactive)
       Every market cycle follows a predictable psychological pattern, moving from quiet accumulation by institutional investors, to public euphoria, and finally to panic. Hover over the phases in the chart below:
@@ -209,7 +209,7 @@ export const LESSONS = [
       ### The Bear Market (Panic & Despair)
       Eventually, the bubble bursts. A **bear market** is defined as a 20% or greater decline in major indices from their recent highs. Fear completely dominates the market. Investors sell their stocks indiscriminately. 
 
-      > ⚠️ WARNING: Human nature makes us buy at the absolute peak of a bull market out of FOMO (Fear Of Missing Out), and sell at the rock bottom of a bear market out of terror. 
+      > WARNING: Human nature makes us buy at the absolute peak of a bull market out of FOMO (Fear Of Missing Out), and sell at the rock bottom of a bear market out of terror. 
 
       The greatest generational wealth is built during severe bear markets. When everyone else is panicking and selling, high-quality, elite businesses go on a massive "sale."
     `
